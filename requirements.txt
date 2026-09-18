@@ -1,0 +1,2 @@
+# The application uses Python standard library only.
+# No external runtime dependencies are required.
