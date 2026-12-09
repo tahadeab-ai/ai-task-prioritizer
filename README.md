@@ -176,6 +176,8 @@ Execute the automated test suite with Python's built-in `unittest` runner:
 python3 -m unittest discover -s tests
 ```
 
+The CLI smoke tests run `python -m src.main` with sample tasks in a temporary directory. They check that tasks persist across commands, priority scores include English and Arabic keywords, invalid dates receive the fallback score, and `add` requires `--deadline`.
+
 ---
 
 ## 🗺️ Roadmap
