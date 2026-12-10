@@ -55,4 +55,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Maintained by [@tahadeab-ai](https://git
 
 ## License
 
-No license file is published for this repository. Contact the repository owner before reusing or redistributing the code.
+The original Python source code and tests in this repository are licensed under the [MIT License](LICENSE). Screenshots and third-party material are not covered by this grant and remain subject to their respective terms.
