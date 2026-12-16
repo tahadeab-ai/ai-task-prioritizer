@@ -1,6 +1,9 @@
 # AI Task Prioritizer
 
+[![MIT license for repository code](https://img.shields.io/badge/Code%20license-MIT-334155?style=flat-square)](LICENSE)
 [![Python CI](https://github.com/tahadeab-ai/ai-task-prioritizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tahadeab-ai/ai-task-prioritizer/actions/workflows/ci.yml)
+
+[![Python](https://img.shields.io/badge/Python-306998?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
 A local, rule-based Python CLI that ranks tasks by due date and urgency keywords in English and Arabic. It uses the standard library only and does not call an AI model or network service.
 
