@@ -1,6 +1,8 @@
 """Command line interface for the AI task prioritizer."""
 
 import argparse
+import sys
+from datetime import datetime
 from typing import List
 
 from src.models import Task
@@ -42,6 +44,15 @@ def parse_keywords(raw_keywords: str) -> List[str]:
 
 def handle_add(args: argparse.Namespace) -> None:
     """Add task to storage."""
+    try:
+        datetime.strptime(args.deadline, "%Y-%m-%d")
+    except ValueError:
+        print(
+            f"Error: Invalid deadline '{args.deadline}'. Expected YYYY-MM-DD format.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
     tasks = load_tasks()
     task = Task(
         title=args.title,
