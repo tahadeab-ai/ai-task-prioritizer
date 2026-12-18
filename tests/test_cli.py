@@ -29,7 +29,7 @@ class TestCLI(unittest.TestCase):
         )
 
     def test_add_list_and_prioritize(self):
-        self.run_cli("add", "--title", "Sample note", "--deadline", "invalid")
+        self.run_cli("add", "--title", "Sample note", "--deadline", "2099-12-31")
         self.run_cli(
             "add", "--title", "Sample worksheet", "--deadline", "2000-01-01",
             "--keywords", " URGENT, عاجل, urgent ",
@@ -38,7 +38,7 @@ class TestCLI(unittest.TestCase):
         self.assertEqual(
             self.run_cli("list").stdout.splitlines(),
             [
-                "1. Sample note | deadline=invalid | keywords=none",
+                "1. Sample note | deadline=2099-12-31 | keywords=none",
                 "2. Sample worksheet | deadline=2000-01-01 | keywords=URGENT,عاجل,urgent",
             ],
         )
@@ -46,9 +46,15 @@ class TestCLI(unittest.TestCase):
             self.run_cli("prioritize").stdout.splitlines(),
             [
                 "1. score=130 | Sample worksheet | deadline=2000-01-01",
-                "2. score=10 | Sample note | deadline=invalid",
+                "2. score=5 | Sample note | deadline=2099-12-31",
             ],
         )
+
+    def test_add_rejects_invalid_deadline(self):
+        result = self.run_cli("add", "--title", "Bad", "--deadline", "invalid", check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("YYYY-MM-DD", result.stderr)
+        self.assertEqual(self.run_cli("list").stdout.strip(), "No tasks found.")
 
     def test_add_requires_deadline(self):
         result = self.run_cli("add", "--title", "Sample note", check=False)
